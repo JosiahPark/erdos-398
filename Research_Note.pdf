@@ -1,0 +1,137 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3851 >>
+stream
+BT /F2 19 Tf 1 0 0 1 48 740 Tm (Brocard's Problem and the Gauss Circle Problem) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 711 Tm (Research note - theoretical and computational investigations) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 688 Tm (This note consolidates the Grok and Claude Fable 5.2 material in the original repository) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 673 Tm (transcript. The two problems are independent; no implication between them is claimed. Neither) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 658 Tm (is solved here. The identification of Brocard's problem with Erd?s problem 398 in the original) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 643 Tm (transcript was tentative and is not verified.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 623 Tm (1. Brocard's problem) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 600 Tm (Find positive integers n,m satisfying n!+1=m^2. The known solutions are \(4,5\),\(5,11\),\(7,71\).) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 580 Tm (1.1 Conditional finiteness) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 557 Tm (Assume the abc conjecture with exponent 1+epsilon=3/2. Since 1,n!,m^2 are pairwise coprime,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 542 Tm (and the product of primes up to n is bounded by 4^n,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 517 Tm (m^2<= K{rad}\(n!m^2\)^{3/2}) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 502 Tm (<= K\(m4^n\)^{3/2}.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 477 Tm (Consequently m^2<= K^4 4096^n, contradicting factorial growth for sufficiently large n. This) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 462 Tm (is the conditional finiteness argument attributed to Overholt, not a proof that the three) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 447 Tm (known solutions exhaust all possibilities.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 427 Tm (1.2 Factorization obstruction) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 404 Tm (For n>=4, write m=2u+1. Then) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 379 Tm (u\(u+1\)=n!/4,\\qquad gcd\(u,u+1\)=1.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 354 Tm (Each prime power in n!/4 must belong entirely to one factor. For n=7, the split is 1260=35*36.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 339 Tm (Excluding all such consecutive coprime factorizations for larger n remains unresolved.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 319 Tm (1.3 Modular search) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 296 Tm (For each of 40 primes p>10^9, maintain f_n=n!mod p by the recurrence f_n=n f_{n-1}mod p,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 281 Tm (starting with f_0=1. Reject n if f_n+1!=0mod p and Euler's criterion gives) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 266 Tm (\(f_n+1\)^{\(p-1\)/2}not=1mod p. A genuine integer square cannot be rejected. Passing every test) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 251 Tm (is not sufficient to establish squareness.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 231 Tm (The original Claude transcript reports a completed checkpointed run through 10^9, using primes) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 216 Tm (1000000007 through 1000000801. Only 4, 5 and 7 survived, and all three are directly verified.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 201 Tm (The deepest rejection was test 29. The first three rejection counts were 500024419, 249984242) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 186 Tm (and 124999988. These are reported results, not independently rerun in this editorial revision.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 166 Tm (2. Gauss circle problem) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 143 Tm (Define N\(R\)=\\#\\{k\\in Z^2:|k|<= R\\} and E_R\(R\)=N\(R\)-pi R^2. The elementary unit-square argument) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 128 Tm (gives E_R\(R\)=O\(R\). We distinguish radius R from squared radius x=R^2, writing) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 113 Tm (E\(x\)=E_R\(sqrt{x}\).) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 93 Tm (2.1 Smoothing and Poisson summation) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 70 Tm (Let rho be a nonnegative smooth function supported in the unit disk with integral one, and put) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 55 Tm (rho_delta\(y\)=delta^{-2}rho\(y/delta\). The disk indicators satisfy) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4008 >>
+stream
+BT /F1 10 Tf 1 0 0 1 48 740 Tm (chi_{R-delta}*rho_delta<=chi_R<=chi_{R+delta}*rho_delta.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 715 Tm (With Fourier convention e^{-2pi i k* y}, Poisson summation gives) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 690 Tm (sum_k\(chi_R*rho_delta\)\(k\)=pi R^2+) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 675 Tm (Rsum_{k!=0}\\frac{J_1\(2pi R|k|\)}{|k|}hatrho\(delta k\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 650 Tm (The Bessel bound and rapid Fourier decay bound the nonzero terms in absolute value by) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 635 Tm (O\(R^{1/2}delta^{-1/2}\), using annular lattice counting. The sandwich therefore yields) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 610 Tm (E_R\(R\)=O\(Rdelta+R^{1/2}delta^{-1/2}\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 585 Tm (Choosing delta=R^{-1/3} proves the classical O\(R^{2/3}\) estimate.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 565 Tm (2.2 Oscillatory expansion) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 542 Tm (Writing r_2\(n\)=\\#\\{k\\in Z^2:|k|^2=n\\}, the leading Bessel asymptotic produces the formal) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 527 Tm (oscillatory expression) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 502 Tm (\\frac{x^{1/4}}{pi}sum_{n>=1}r_2\(n\)n^{-3/4}) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 487 Tm (cos\(2pisqrt{nx}-3pi/4\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 462 Tm (This requires appropriate truncation or summation interpretation, including boundary) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 447 Tm (conventions at lattice radii. It is not an absolutely convergent error formula. Improved) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 432 Tm (bounds require cancellation beyond the absolute-value estimate. Historical radius exponents) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 417 Tm (cited in the transcript are Huxley's 131/208 and Bourgain-Watt's 517/824; current record) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 402 Tm (status is not independently checked here.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 382 Tm (2.3 Numerical results) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 359 Tm (The reported segmented lattice enumeration reached X=2^{32}-1, with N\(sqrt X\)=13493036165. At) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 344 Tm (squared radius 10^6, direct enumeration agrees with the reported count 3141549.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 324 Tm (| Squared-radius range | Maximum error | Infimum error | Reported normalized extreme, x^\(1/4\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 309 Tm (| Reported normalized extreme, x^\(1/3\) |) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 294 Tm (|---|---:|---:|---:|---:|) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 279 Tm (| 2^20-2^21 | 188.3822 | -280.7161 | 7.6008 | 2.2824 |) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 264 Tm (| 2^24-2^25 | 432.3652 | -561.9740 | 7.5963 | 1.8095 |) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 249 Tm (| 2^28-2^29 | 848.2182 | -1228.1568 | 9.2418 | 1.8110 |) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 234 Tm (| 2^31-2^32 | 1499.1410 | -2351.8224 | 9.3039 | 1.4715 |) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 214 Tm (The normalized values are evaluated at the raw-error extrema, not necessarily the true maxima) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 199 Tm (of the normalized error. The reported log-linear fitted squared-radius exponents are 0.2922,) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 184 Tm (0.2883, 0.2842 and 0.2790 for lower cutoffs 2^8, 2^12, 2^16 and 2^20 respectively. The final) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 169 Tm (radius exponent is approximately 0.5581. These fits do not establish an asymptotic bound.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 149 Tm (The reported normalized mean square approaches 1.69396. The integral is computed interval by) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 134 Tm (interval using the linearity of E\(x\) between consecutive integers; the original implementation) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 119 Tm (omits the initial interval [0,1\), a negligible asymptotic contribution.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 99 Tm (At x=1234567.5, the exact-count error is reported as 52.812, compared with 52.973 from the) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 84 Tm (two-million-term Bessel sum and 52.971 from the cosine approximation.) Tj ET
+BT /F2 13 Tf 1 0 0 1 48 64 Tm (3. Reproducibility and limitations) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 835 >>
+stream
+BT /F1 10 Tf 1 0 0 1 48 740 Tm (The recovered source files are brocard.go, gauss.go and voronoi.py. The recovered Brocard) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 725 Tm (program is the initial uninterrupted version; the checkpoint modification and full reported) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 710 Tm (outputs are preserved in the original transcript. Build the Go programs separately, since each) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 695 Tm (defines its own main function. The Python experiment requires NumPy and SciPy.) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 675 Tm (No new proof of either open problem is claimed. The numerical experiments and literature) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 660 Tm (attributions require independent verification before publication. The original transcript is) Tj ET
+BT /F1 10 Tf 1 0 0 1 48 645 Tm (retained for provenance.) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000004311 00000 n 
+0000004447 00000 n 
+0000008507 00000 n 
+0000008644 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+9531
+%%EOF
