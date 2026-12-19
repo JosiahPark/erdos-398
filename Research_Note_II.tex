@@ -1,0 +1,144 @@
+% Build with two passes of pdflatex Research_Note_II.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=1in,top=0.95in,bottom=0.98in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182E48}
+\definecolor{accent}{HTML}{00655F}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Brocard's problem II. An independent search and an explicit abc criterion},
+  pdfauthor={Josiah Park with Astra 6.3},
+  pdfsubject={Erdos problem 398}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}ERD\H{O}S PROBLEM 398\enspace / \enspace NOTE II}
+\fancyhead[R]{\small\sffamily\color{ink}19 December 2026}
+\fancyfoot[L]{\small\sffamily\href{https://github.com/JosiahPark/erdos-398}{JosiahPark/erdos-398}}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\subhead}[1]{\par\addvspace{9pt}{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\artifact}[2]{\href{https://github.com/JosiahPark/erdos-398/blob/main/verification/#1}{#2}}
+\newcommand{\firstnote}[1]{\href{https://github.com/JosiahPark/erdos-398/blob/46fdbb96086fdafd945cc8c0362d853c77523a45/Research_Note.pdf}{#1}}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{An explicit conditional criterion}{criterion}
+{\LARGE\bfseries\color{ink}Brocard's problem II\par}
+{\large\color{ink}An independent search and an explicit \textit{abc} criterion\par}
+{\sffamily\small\color{accent}Josiah Park \enspace with Astra 6.3\par}
+\medskip
+For positive integers $n,m$, consider $n!+1=m^2$. An independent computation
+through $N=10^9$ gives exactly the pairs $(4,5)$, $(5,11)$ and $(7,71)$.
+What bound would exclude larger solutions?
+
+\subhead{1\quad A sufficient bound on the constant}
+For a positive integer $t$, write $\mathrm{rad}(t)=\prod_{p\mid t}p$, where $p$
+runs over primes. Suppose that for all coprime positive integers $a,b$ with $c=a+b$,
+a single constant $K>0$ satisfies
+\begin{equation}\label{eq:abc}
+ c\le K\,\mathrm{rad}(abc)^{3/2}.
+\end{equation}
+\textbf{Proposition.} If \eqref{eq:abc} holds with $K\le 2^{4\cdot10^9}$,
+then every solution has $n\le10^9$. Together with the computation on
+page~\pageref{sec:search}, this gives the three pairs above under that hypothesis.
+
+\textit{Proof.} First put $P(r)=\prod_{p\le r}p$. We show $P(r)\le4^r$ by induction.
+The cases $r=1,2$ are immediate, and $P(2k)=P(2k-1)$ for $k\ge2$.
+For $r=2k+1\ge3$, each prime in $(k+1,2k+1]$ divides
+$\binom{2k+1}{k}$. The two equal central coefficients together are at most
+$2^{2k+1}$, so
+\[
+ P(2k+1)\le P(k+1)\binom{2k+1}{k}
+ \le 4^{k+1}2^{2k}=4^{2k+1}.
+\]
+Apply \eqref{eq:abc} to $1+n!=m^2$. Since $\mathrm{rad}(n!)=P(n)$
+and $\mathrm{rad}(m^2)\le m$, we obtain
+\[
+ m^2\le K\,\mathrm{rad}(n!\,m^2)^{3/2}\le K\,(m\,4^n)^{3/2}.
+\]
+Dividing by $m^{3/2}$ and taking fourth powers gives
+\begin{equation}\label{eq:exp}
+ n!+1=m^2\le K^4\,4096^n.
+\end{equation}
+Now $\log(n!)\ge\int_1^n\log t\,dt=n\log n-n+1$, so $n!\ge(n/e)^n$.
+For $n>10^9$, use $e<3$ and $3\cdot4096\cdot2^{16}=805{,}306{,}368<10^9$ to get
+\[
+ K^4\ge\frac{n!+1}{4096^n}>
+ \left(\frac{n}{4096e}\right)^n>2^{16n}.
+\]
+Thus $K>2^{4n}>2^{4\cdot10^9}$, contradicting the stated bound.\hfill$\square$
+
+\subhead{What the hypothesis supplies}
+Any fixed $K$ in \eqref{eq:exp} implies finiteness by factorial growth. The explicit
+upper bound in the proposition brings the remaining cases within the computed
+range. This note does not establish that upper bound on $K$.
+
+\medskip
+{\small\textbf{Background.} The conditional finiteness argument in \firstnote{Note I}
+is a special case of the result for polynomial equations $P(x)=n!$ in
+\href{https://web.math.pmf.unizg.hr/glasnik/vol_37/no2_04.html}{F.~Luca, \textit{Glasnik Matemati\v{c}ki} 37 (2002), 269--273}.
+Here the aim is to quantify which constants suffice for this particular search limit.\par}
+
+\newpage
+\phantomsection\label{sec:search}
+\pdfbookmark[1]{Independent finite verification}{finite}
+{\LARGE\bfseries\color{ink}Independent verification through $\boldsymbol{10^9}$\par}
+\medskip
+The search tests every integer $1\le n\le10^9$ without using \eqref{eq:abc}.
+It uses the same ordered primes as \firstnote{Note I} and a separate C++ implementation.
+The first 29 primes suffice to exclude all but three indices.
+
+\subhead{2\quad A certificate of exclusion}
+For each odd prime $p$, start with $f_0=1$ and update $f_n\equiv n f_{n-1}\pmod{p}$.
+Then $f_n\equiv n!\pmod{p}$. Reject $n$ if
+\[
+ (f_n+1)^{(p-1)/2}\equiv -1\pmod{p}.
+\]
+Euler's criterion makes this a conclusive test for a nonsquare. If $p$ divides
+$f_n+1$, the test returns zero and the candidate survives that prime.
+A candidate that passes every test still requires an exact check.
+
+\subhead{3\quad Results of the scan}
+The table gives selected rows of the \artifact{audit.log}{complete run log}.
+Each rejection counts once, at the first prime that excludes the candidate.
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Test & Prime & Newly rejected & Remaining\\
+\midrule
+1  & 1,000,000,007 & 500,024,419 & 499,975,581\\
+2  & 1,000,000,009 & 249,984,242 & 249,991,339\\
+3  & 1,000,000,021 & 124,999,988 & 124,991,351\\
+10 & 1,000,000,181 & 976,452 & 974,720\\
+20 & 1,000,000,403 & 973 & 973\\
+27 & 1,000,000,453 & 12 & 7\\
+28 & 1,000,000,459 & 3 & 4\\
+29 & 1,000,000,483 & 1 & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All twelve rejection counts reported in the
+\href{https://github.com/JosiahPark/erdos-398/blob/46fdbb96086fdafd945cc8c0362d853c77523a45/archive/original-transcript.md}{original search transcript}
+agree with this run. The 999,999,997 exclusions leave precisely $4,5,7$.
+Direct evaluation gives
+\[
+ 4!+1=25=5^2,\qquad 5!+1=121=11^2,\qquad 7!+1=5041=71^2.
+\]
+
+\subhead{4\quad Reproducing the result}
+The \artifact{audit.cpp}{C++ program} uses ordinary unsigned remainders in place of
+the original Go program's Montgomery arithmetic. It processes one prime at a time.
+Eight workers cover disjoint blocks of 125 million indices. Products of preceding
+blocks supply the initial factorial for each worker. Each worker updates the
+factorial even at previously rejected indices and checks its final residue against
+an independently grouped product.
+
+The \artifact{check.py}{Python checker} verifies the 40-prime list, all running totals,
+the 12 comparison counts and the three exact identities. To repeat the full enumeration,
+follow the \artifact{README.md}{build and run instructions}. The computation covers
+only the stated finite interval.
+\end{document}
