@@ -5,6 +5,7 @@
 | I · Brocard’s problem | [Note I](Research_Note.pdf) | [Source](Research_Note.tex) | [Go search](brocard.go) · [Transcript](archive/original-transcript.md) |
 | II · An independent search and an explicit *abc* criterion | [Note II](Research_Note_II.pdf) | [Source](Research_Note_II.tex) | [C++ verification](verification/README.md) · [Run log](verification/audit.log) |
 
+**Note I** by Josiah Park with Claude Fable 5.2 · 19 December 2026
 **Note II** by Josiah Park with Astra 6.3 · 19 December 2026
 
 [Brocard’s problem](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/398.lean) asks whether the equation
