@@ -1,31 +1,28 @@
 % Build twice with pdflatex Research_Note.tex
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[margin=1in,top=0.96in,bottom=0.98in,headheight=15pt,headsep=16pt]{geometry}
 \usepackage{xcolor,fancyhdr}
 \definecolor{ink}{HTML}{172F46}
 \definecolor{link}{HTML}{006663}
 \usepackage[colorlinks=true,urlcolor=link,linkcolor=link,
-  pdftitle={Brocard's problem and the Gauss circle problem},
-  pdfsubject={Erdos problem 398 and lattice point counts}]{hyperref}
+  pdftitle={Brocard's problem},
+  pdfsubject={Erdos problem 398}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink} NUMBER THEORY\enspace / \enspace RESEARCH NOTE}
 \fancyhead[R]{\small\sffamily\href{https://github.com/JosiahPark/erdos-398}{JosiahPark/erdos-398}}
-\fancyfoot[L]{\small\sffamily\color{ink}Brocard's problem and the Gauss circle problem}
+\fancyfoot[L]{\small\sffamily\color{ink}Brocard's problem}
 \fancyfoot[R]{\small\sffamily\bfseries\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
-\renewcommand{\arraystretch}{1.13}
 \newcommand{\topic}[2]{\pdfbookmark[1]{#2}{topic#1}%
   {\color{ink}\LARGE\bfseries #2\par}\vspace{2pt}}
 \newcommand{\subhead}[1]{\par\addvspace{9pt}{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
 \newcommand{\file}[1]{\href{https://github.com/JosiahPark/erdos-398/blob/main/#1}{\texttt{#1}}}
-\newcommand{\Z}{\mathbb Z}
-\DeclareMathOperator{\rad}{rad}
 \raggedbottom
 \begin{document}
 {\sffamily\bfseries\small\color{link} ERD\H{O}S PROBLEM 398\par}
@@ -37,7 +34,7 @@ Three examples are immediate.
 \]
 The \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/398.lean}{question}
 is whether this list is complete. The finite search described below found just these
-three values through $10^9$. The following pages treat the Gauss circle problem independently.
+three values through $10^9$.
 
 \subhead{Consecutive factors}
 For $n\ge4$, the equation $n!+1=m^2$ forces $m$ to be odd. Write $m=2u+1$ and
@@ -50,12 +47,18 @@ For $n=7$, the split $1260=35\cdot36$ gives $m=2\cdot35+1=71$.
 Conversely, any such consecutive pair gives a solution.
 
 \subhead{What the \textit{abc} inequality implies}
-Write $\rad(a)$ for the product of the distinct primes dividing $a$.
-Assume the $abc$ inequality with exponent $3/2$ and constant $K$.
-The terms in $1+n!=m^2$ are pairwise coprime. Since $\rad(n!)=\prod_{p\le n}p\le4^n$
-and $\rad(m^2)\le m$, we obtain
+For a positive integer $a$, its radical is the product of its distinct prime divisors.
+In particular,
 \[
-  m^2\le K\rad(n!\,m^2)^{3/2}\le K\bigl(m\,4^n\bigr)^{3/2}.
+  \mathrm{rad}(a)=\prod_{p\mid a}p,\qquad
+  \mathrm{rad}(n!)=\prod_{p\le n}p\le 4^n,\qquad
+  \mathrm{rad}(m^2)\le m.
+\]
+Assume the $abc$ inequality with exponent $3/2$ and constant $K$.
+The three terms in $1+n!=m^2$ are pairwise coprime, so
+\[
+  m^2\le K\,\mathrm{rad}(n!\,m^2)^{3/2}
+     \le K\bigl(m\,4^n\bigr)^{3/2}.
 \]
 Divide by $m^{3/2}$ and raise both sides to the fourth power. Then
 \[
@@ -67,131 +70,16 @@ See \href{https://web.math.pmf.unizg.hr/glasnik/vol_37/no2_04.html}{Luca's discu
 
 \subhead{A modular test for each candidate}
 For each of 40 primes $p$ from $1{,}000{,}000{,}007$ to $1{,}000{,}000{,}801$,
-\file{brocard.go} starts with $f_0=1$ and updates $f_n\equiv n f_{n-1}\pmod p$.
+\file{brocard.go} starts with $f_0=1$ and updates $f_n\equiv n f_{n-1}\pmod{p}$.
 Euler's criterion rules out $n$ as soon as
 \[
-   (f_n+1)^{(p-1)/2}\equiv -1\pmod p.
+   (f_n+1)^{(p-1)/2}\equiv -1\pmod{p}.
 \]
 A zero residue passes the test. The first three primes ruled out $500{,}024{,}419$,
-$249{,}984{,}242$ and $124{,}999{,}988$ candidates, respectively, in the archived run.
+$249{,}984{,}242$ and $124{,}999{,}988$ candidates, respectively, in the \href{https://github.com/JosiahPark/erdos-398/blob/main/archive/original-transcript.md}{archived run}.
 The deepest rejection came at test 29. The identities above verify all three survivors.
 
 \vfill
 {\small\textbf{Related work.} \href{https://arxiv.org/abs/2612.26449}{Florent Tariolle's preprint (arXiv:2612.26449)}
 reports a Lean proof of the classification. The calculation here is independent and does not verify that proof.\par}
-\newpage
-\topic{2}{The Gauss circle problem}
-How close is the number of integer lattice points in a disk to its area?
-For a closed disk of radius $R$ centered at the origin, set
-\[
-   N(R)=\#\{k\in\Z^2:\lVert k\rVert\le R\},
-   \qquad E(x)=N(\sqrt{x})-\pi x,\qquad x=R^2.
-\]
-Center a unit square at each counted point. Their union lies between disks of radii
-$R-\sqrt{2}/2$ and $R+\sqrt{2}/2$ for $R\ge1$. Comparing areas gives
-$E(R^2)=O(R)$. Smoothing the boundary improves this estimate.
-
-\subhead{Smoothing the disk}
-Let $\chi_R$ be the disk indicator. Choose a nonnegative smooth function $\rho$
-supported in the unit disk with integral one and set
-$\rho_\delta(y)=\delta^{-2}\rho(y/\delta)$. For $R\ge2$ and $0<\delta\le1$,
-\[
-   \chi_{R-\delta}\ast\rho_\delta
-   \le\chi_R\le
-   \chi_{R+\delta}\ast\rho_\delta.
-\]
-With Fourier kernel $e^{-2\pi i k\cdot y}$, Poisson summation at radius $s=R\pm\delta$
-gives
-\[
-  \sum_{k\in\Z^2}(\chi_s\ast\rho_\delta)(k)
-  =\pi s^2+s\sum_{k\in\Z^2\setminus\{0\}}
-  \frac{J_1(2\pi s\lVert k\rVert)}{\lVert k\rVert}
-  \widehat{\rho}(\delta k).
-\]
-Here $J_1$ is the Bessel function of the first kind of order one.
-The zero frequency contributes the area $\pi s^2=\pi R^2+O(R\delta)$.
-
-\subhead{Balancing the two errors}
-Each annulus $j\le\lVert k\rVert<j+1$ contains $O(j)$ lattice points for $j\ge1$.
-Using $J_1(t)=O(t^{-1/2})$ for $t\ge1$ and rapid decay of $\widehat{\rho}$,
-the sum of the absolute values of the nonzero terms is bounded by a constant times
-\[
-   R^{1/2}\sum_{j\ge1}j^{-1/2}(1+\delta j)^{-2}
-   \ll R^{1/2}\delta^{-1/2}.
-\]
-Splitting the sum at $j=\delta^{-1}$ gives the last estimate.
-Thus $E(R^2)=O(R\delta+R^{1/2}\delta^{-1/2})$.
-Taking $\delta=R^{-1/3}$ balances the two terms and yields
-\[
-  \boxed{\;N(R)-\pi R^2=O(R^{2/3}),\qquad E(x)=O(x^{1/3}).\;}
-\]
-
-\subhead{Where cancellation can enter}
-Let $r_2(n)=\#\{k\in\Z^2:\lVert k\rVert^2=n\}$. Grouping frequencies by squared
-length and keeping the leading Bessel asymptotic gives the finite cosine sum
-\[
- C_T(x)=\frac{x^{1/4}}{\pi}\sum_{n=1}^{T}\frac{r_2(n)}{n^{3/4}}
- \cos\left(2\pi\sqrt{nx}-\frac{3\pi}{4}\right).
-\]
-The absolute-value estimate discards cancellation between phases. Historical
-radius exponents discussed in the archive include $131/208$ (Huxley)
-and $517/824$ (Bourgain--Watt), with secondary factors suppressed.
-\newpage
-\topic{3}{Numerical results for the circle problem}
-The segmented enumeration in \file{gauss.go} counts representations of each integer
-as a sum of two squares. The reported counts at $x=10^6$ and $X=2^{32}-1$ are
-\[
-   N(1000)=3{,}141{,}549,\qquad N(\sqrt X)=13{,}493{,}036{,}165.
-\]
-Both counts can be checked directly by summing over the vertical columns of the disk.
-For $x\ge0$ the origin, the four axes and the four open quadrants give
-\[
- N(\sqrt x)=1+4\lfloor\sqrt x\rfloor+
-  4\sum_{a=1}^{\lfloor\sqrt x\rfloor}\left\lfloor\sqrt{x-a^2}\right\rfloor.
-\]
-
-\subhead{Extrema on dyadic intervals}
-On $[n,n+1)$ the count is constant and $E(x)$ decreases with slope $-\pi$.
-The maximum on that interval is $E(n)$ and the infimum is the left limit
-$E((n+1)^-)=E(n)-\pi$. The table groups these intervals by $2^j\le x<2^{j+1}$.
-\begin{center}
-\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
-\toprule
-$j$ & $\max E$ & $\inf E$ & $S_{1/4}$ & $S_{1/3}$\\
-\midrule
-20 & $188.3822$ & $-280.7161$ & $7.6008$ & $2.2824$\\
-24 & $432.3652$ & $-561.9740$ & $7.5963$ & $1.8095$\\
-28 & $848.2182$ & $-1228.1568$ & $9.2418$ & $1.8110$\\
-31 & $1499.1410$ & $-2351.8224$ & $9.3039$ & $1.4715$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-If the raw extrema occur at $a$ and $b^-$, the program reports
-$S_\alpha=\max\{E(a)/a^\alpha,-E(b^-)/b^\alpha\}$.
-The ratio $|E(x)|/x^\alpha$ may attain a larger value elsewhere.
-
-\subhead{Fitted exponents and mean square}
-Fitting a power of $x$ to the absolute extrema up to $2^{32}$ gives exponents
-$0.2922$, $0.2883$, $0.2842$ and $0.2790$ for lower cutoffs $2^8$, $2^{12}$, $2^{16}$
-and $2^{20}$, respectively. The last fit corresponds to a reported radius exponent
-of about $0.5581$. These finite fits give no asymptotic bound.
-
-Integrating the linear pieces yields the reported normalized mean square
-\[
-  Y^{-3/2}\int_1^Y E(x)^2\,dx\approx1.69396,\qquad Y=X+1=2^{32}.
-\]
-The program omits $[0,1)$, whose normalized contribution is $O(Y^{-3/2})$.
-
-\subhead{A check away from the boundary}
-At $x=1{,}234{,}567.5$, direct counting gives $E(x)\approx52.812$.
-With $T=2{,}000{,}000$, \file{voronoi.py} reports $52.973$ for the truncated Bessel
-sum $\sqrt x\sum_{n\le T}r_2(n)J_1(2\pi\sqrt{nx})/\sqrt n$ and $52.971$ for $C_T(x)$.
-An infinite expansion needs a summation convention. At a jump, symmetric smoothing
-assigns half weight to boundary points, whereas $N$ counts them in full.
-
-\vfill
-{\small\textbf{Sources and scope.}
-The \href{https://github.com/JosiahPark/erdos-398/blob/main/archive/original-transcript.md}{Grok and Claude Fable 5.2 transcript}
-preserves the outputs and checkpoint changes. The Go programs run separately.
-The Python script requires NumPy and SciPy. The full searches were not rerun for this edition.\par}
 \end{document}
